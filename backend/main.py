@@ -1,6 +1,7 @@
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 from flask_restful import Api
+from .players import PlayerName
 
 app = Flask(__name__)
 CORS(app)
@@ -23,6 +24,8 @@ def test():
         "message": "Backend received data!",
         "data": data
     })
+
+api.add_resource(PlayerName, "/players/<player_name>")
 
 if __name__ == "__main__":
     app.run(port=8000, debug=True)
